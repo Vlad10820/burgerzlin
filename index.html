@@ -305,6 +305,31 @@ legend{font-weight:800;margin-bottom:8px}
   .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:35;background:var(--ketchup);color:#fff;border:0;border-radius:99px;padding:16px 22px;justify-content:space-between;font-weight:800;font-size:17px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
   .mbar[hidden]{display:none}
 }
+
+/* mobile fixes */
+.acct-btn,.order-btn,.btn{white-space:nowrap}
+@media (max-width:520px){
+  header.site .wrap{gap:8px}
+  .brand{font-size:24px}.brand span{font-size:10.5px}
+  .hdr-r{gap:6px}
+  .acct-btn{padding:8px 12px;font-size:13px;line-height:1.1}
+  .order-btn{padding:9px 12px;font-size:13px;gap:6px;line-height:1.1}
+  .order-btn .count{min-width:22px;height:22px;font-size:12px}
+  .cat h3{font-size:19px;line-height:1.05;overflow-wrap:normal;hyphens:none}
+  .cat .label{padding:12px 10px}.cat p{font-size:12px;line-height:1.25}
+  .btn{padding:15px 24px;min-height:52px;font-size:16px}
+  .ctas .btn{flex:1 1 auto}
+}
+@media (max-width:360px){.acct-btn{padding:7px 9px;font-size:12px}.order-btn{padding:8px 9px;font-size:12px}.brand span{display:none}}
+
+@media (max-width:520px){
+  .toast{bottom:auto;top:84px;transform:translateX(-50%) translateY(-160px);max-width:92vw;text-align:center}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .qrbox{flex-direction:column;text-align:center}
+  .qrbox svg{width:170px;height:170px}
+  .modal{padding:10px}.modal .box{padding:24px 20px}.modal h2{font-size:28px}
+}
+@media (max-width:520px){.stamps{gap:6px}.stamp{font-size:12px}.stamp.last{font-size:8px;letter-spacing:-.02em}.perk .acct-cta{width:100%;padding:14px 16px;font-size:15px}}
 </style>
 </head>
 <body>
