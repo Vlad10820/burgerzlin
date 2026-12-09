@@ -209,6 +209,10 @@ select,input[type=text]{font:inherit;font-size:16px;width:100%;padding:12px 14px
 .acct-btn{background:transparent;color:var(--bun);border:2px solid var(--bun);border-radius:99px;padding:9px 18px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
 .acct-btn:hover{background:var(--bun);color:var(--smoke)}
 @media (max-width:520px){.acct-btn{padding:8px 12px;font-size:14px}}
+.lang-btn{background:transparent;color:var(--bun);border:2px solid var(--bun);border-radius:99px;padding:9px 12px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;letter-spacing:.04em;white-space:nowrap}
+.lang-btn:hover{background:var(--bun);color:var(--smoke)}
+@media (max-width:520px){.lang-btn{padding:8px 9px;font-size:13px}}
+@media (max-width:360px){.brand span{display:none}.hdr-r{gap:5px}.acct-btn{padding:7px 9px;font-size:12.5px}.order-btn{padding:8px 10px;font-size:13px}.lang-btn{padding:7px 8px;font-size:12px}}
 .perk .acct-cta{margin-top:18px;background:#fff;color:var(--smoke);border:0;border-radius:99px;padding:13px 24px;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit}
 .perk .acct-cta:hover{background:var(--cheddar)}
 .modal{position:fixed;inset:0;display:none;place-items:center;z-index:70;padding:16px}
@@ -382,7 +386,7 @@ legend{font-weight:800;margin-bottom:8px}
       <a href="#perks">Student deal</a>
       <a href="#visit">Visit</a>
     </nav>
-    <div class="hdr-r"><button class="acct-btn" id="acctBtn" aria-haspopup="dialog">Sign up</button><button class="order-btn" id="cartBtn" aria-haspopup="dialog">Your order <span class="count" id="cartCount">0</span></button></div>
+    <div class="hdr-r"><button class="lang-btn" id="langBtn" type="button" aria-label="Language">CZ</button><button class="acct-btn" id="acctBtn" aria-haspopup="dialog">Sign up</button><button class="order-btn" id="cartBtn" aria-haspopup="dialog">Your order <span class="count" id="cartCount">0</span></button></div>
   </div>
 </header>
 
@@ -755,18 +759,39 @@ var BZQR=(function(){
   function kc(n){return Math.round(n).toLocaleString('cs-CZ')+' Kč'}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
+  // ---- language (EN / CZ) ----
+  var DICT={"Concept prototype": "Koncept prototypu", "by a student team (Sara, Marco, Vlad and Abdullah) for Strategic Management, Tomas Bata University in Zlín, 2026. Not Bůrger's official website. No orders are sent and no payments are taken.": "od studentského týmu (Sara, Marco, Vlad a Abdullah) pro předmět Strategický management, Univerzita Tomáše Bati ve Zlíně, 2026. Není to oficiální web Bůrgeru. Žádné objednávky se neodesílají a neprobíhají žádné platby.", "Show strategy notes": "Zobrazit strategické poznámky", "Hide strategy notes": "Skrýt strategické poznámky", "Školní 11 · Zlín": "Školní 11 · Zlín", "Menu": "Menu", "Combos": "Menu sety", "Delivery": "Rozvoz", "Student deal": "Studentská sleva", "Visit": "Navštivte nás", "Sign up": "Registrace", "Your order": "Objednávka", "Baked this morning.": "Upečeno dnes ráno.", "Grilled for you.": "Grilováno pro vás.", "Beef burgers, buns out of our own oven every day, and now our own courier with insulated bags. Order here and it reaches you hot.": "Hovězí burgery, housky z naší vlastní pece každý den a nově i vlastní kurýr s termotaškami. Objednejte tady a dorazí vám horké.", "Order now": "Objednat", "Come and eat with us": "Přijďte se najíst", "average rating from 4,026 reviews": "průměrné hodnocení z 4 026 recenzí", "(review summary on piatti.menu, June 2026)": "(souhrn recenzí na piatti.menu, červen 2026)", "Problem → solution.": "Problém → řešení.", "Bůrger's delivery runs through platforms and couriers it does not control, and food arrived cold. This site is the direct channel we recommend: no commission, and Bůrger owns its customer data. Sections 2.2 and 5.1.": "Rozvoz Bůrgeru běží přes platformy a kurýry, které nemá pod kontrolou, a jídlo docházelo studené. Tento web je přímý kanál, který doporučujeme: bez provize a zákaznická data zůstávají Bůrgeru. Kapitoly 2.2 a 5.1.", "Bun from": "Houska z", "our oven": "naší pece", "every day": "každý den", "What we make": "Co děláme", "Nine beef burgers, three vegetarian ones, and a gluten-free version of every burger.": "Devět hovězích burgerů, tři vegetariánské a bezlepková verze každého burgeru.", "Burgers": "Burgery", "Nine beef burgers": "Devět hovězích burgerů", "Vegetarian": "Vegetariánské", "Beetroot, halloumi, lentils": "Červená řepa, halloumi, čočka", "Gluten-free": "Bezlepkové", "Any burger, +28 Kč": "Jakýkoli burger, +28 Kč", "Sides and drinks": "Přílohy a nápoje", "Fries, coleslaw, drinks": "Hranolky, coleslaw, nápoje", "Lunch, sorted.": "Oběd vyřešen.", "Set prices for a weekday lunch and for students. Order ahead, pick up in five minutes, or let our courier bring it.": "Pevné ceny pro obědy ve všední den a pro studenty. Objednejte předem a vyzvedněte za pět minut, nebo nechte donést kurýrem.", "Weekday lunch combo": "Obědový set", "Any burger from the menu, fries and a drink at a set price. Our proposal.": "Libovolný burger z menu, hranolky a nápoj za pevnou cenu. Náš návrh.", "Mon–Fri 11:00–14:00": "Po–Pá 11:00–14:00", "199 Kč": "199 Kč", "Add": "Přidat", "Added": "Přidáno", "Student mini combo": "Studentský mini set", "Smolík, fries and a drink. Add your ESNcard or ISIC for 10% more off.": "Smolík, hranolky a nápoj. S kartou ESN nebo ISIC získáte dalších 10 % slevy.", "Any time": "Kdykoli", "149 Kč": "149 Kč", "Full meal": "Plné jídlo", "Any burger, fries and a Coca-Cola, Fanta or water.": "Libovolný burger, hranolky a Coca-Cola, Fanta nebo voda.", "299 Kč": "299 Kč", "Pricing, Section 5.2.": "Ceny, kapitola 5.2.", "Signature burgers keep their premium price. Entry offers bring in new guests: the lunch combo sits close to Zlín's 175.6 Kč average lunch spend (Edenred, Oct 2025), and the mini combo is the student entry price.": "Signature burgery si drží prémiovou cenu. Vstupní nabídky přivádějí nové hosty: obědový set je blízko zlínské průměrné útraty za oběd 175,6 Kč (Edenred, říjen 2025) a mini set je vstupní cena pro studenty.", "The burgers": "Burgery", "All": "Všechny", "Most ordered": "Nejobjednávanější", "Beef, bacon, onion sauce, caramelised and red onion, aioli, romaine.": "Hovězí, slanina, cibulová omáčka, karamelizovaná a červená cibule, aioli, římský salát.", "240 Kč": "240 Kč", "250 Kč": "250 Kč", "190 Kč": "190 Kč", "200 Kč": "200 Kč", "260 Kč": "260 Kč", "205 Kč": "205 Kč", "60 Kč": "60 Kč", "55 Kč": "55 Kč", "40 Kč": "40 Kč", "25 Kč": "25 Kč", "Beef, bacon, cheddar, tomato, pickle, red onion, Dijon dip, romaine.": "Hovězí, slanina, čedar, rajče, okurka, červená cibule, dijonský dip, římský salát.", "Beef, bacon, double cheddar, tomato, pickle, red onion, aioli, ketchup.": "Hovězí, slanina, dvojitý čedar, rajče, okurka, červená cibule, aioli, kečup.", "Beef, gorgonzola D.O.P., pear and tomato jam.": "Hovězí, gorgonzola D.O.P., hruškový a rajčatový džem.", "Beef, bacon, fried egg, caramelised and red onion, Dijon dip, romaine.": "Hovězí, slanina, volské oko, karamelizovaná a červená cibule, dijonský dip, římský salát.", "Beef, bacon, cheddar, tomato, red onion, BBQ sauce, romaine.": "Hovězí, slanina, čedar, rajče, červená cibule, BBQ omáčka, římský salát.", "90 g beef, cheddar, tomato, pickle, aioli, romaine. The small one.": "90 g hovězí, čedar, rajče, okurka, aioli, římský salát. Ten malý.", "Spicy. Beef, bacon, pickle, red onion, pickled jalapeños, chipotle mayo.": "Pálivý. Hovězí, slanina, okurka, červená cibule, nakládaná jalapeña, chipotle majonéza.", "Beef, onion sauce, potato pancake, oštiepok cheese, bacon, aioli.": "Hovězí, cibulová omáčka, bramborák, oštiepok, slanina, aioli.", "Every burger comes in a bun baked in our oven that day. Every burger also comes with a gluten-free bun: tick it at checkout (+28 Kč per burger).": "Každý burger je v housce upečené u nás ten den. Každý burger lze mít i v bezlepkové housce: zaškrtněte při objednávce (+28 Kč za burger).", "Real menu.": "Skutečné menu.", "Names, prices and ingredients come from Bůrger's own ordering page on Padím (Dec 2026), shortened and translated into English by the team. \"Most ordered\" follows Wolt's \"Oblíbené\" mark. Allergens are listed on Padím for every item.": "Názvy, ceny a složení pocházejí z objednávkové stránky Bůrgeru na Padím (prosinec 2026), zkráceno týmem. „Nejobjednávanější“ vychází z označení „Oblíbené“ na Woltu. Alergeny jsou u každé položky uvedeny na Padím.", "Beetroot patty, goat cheese, horseradish-apple dip, arugula.": "Řepný steak, kozí sýr, křenovo-jablečný dip, rukola.", "Grilled halloumi, tzatziki, grilled tomato, olives, arugula, aioli.": "Grilované halloumi, tzatziki, grilované rajče, olivy, rukola, aioli.", "Black and red lentil patty, egg, caramelised onion, pickle, onion ring.": "Steak z černé a červené čočky, vejce, karamelizovaná cibule, okurka, cibulový kroužek.", "On the side": "Na boku", "Crisp, straight from the fryer.": "Křupavé, rovnou z fritézy.", "Cabbage and carrot in a creamy sweet-and-sour dressing.": "Zelí a mrkev v krémovém sladkokyselém dresinku.", "0.33 l.": "0,33 l.", "0.5 l.": "0,5 l.", "Real prices.": "Skutečné ceny.", "Sides and drinks as listed on Padím (Dec 2026). Alcohol (beer, Secco) is sold in the restaurant and is not part of this demo.": "Přílohy a nápoje podle Padím (prosinec 2026). Alkohol (pivo, Secco) se prodává v restauraci a není součástí tohoto dema.", "Fries": "Hranolky", "Coleslaw": "Coleslaw", "Still water": "Neperlivá voda", "Hot to your door": "Horké až ke dveřím", "Free delivery on orders from 400 Kč. Below that, 49 Kč.": "Doprava zdarma při objednávce od 400 Kč. Pod tuto částku 49 Kč.", "You order here": "Objednáte tady", "Delivery, or pick-up at the time you choose.": "Rozvoz, nebo vyzvednutí v čas, který si zvolíte.", "We grill on time": "Grilujeme na čas", "Your burger goes on the grill when your slot comes up, not before.": "Váš burger jde na gril, až když přijde váš čas, ne dřív.", "Into the hot bag": "Do horké tašky", "Burger and fries packed separately so the fries stay crisp.": "Burger a hranolky se balí zvlášť, aby hranolky zůstaly křupavé.", "Short ride": "Krátká cesta", "Our courier covers the centre, UTB, Jižní Svahy and Malenovice.": "Náš kurýr pokrývá centrum, UTB, Jižní Svahy a Malenovice.", "Do we deliver to you?": "Vozíme k vám?", "Choose your area": "Vyberte oblast", "Zlín centre": "Centrum Zlína", "UTB campus and student halls": "Kampus UTB a koleje", "Jižní Svahy": "Jižní Svahy", "Malenovice": "Malenovice", "Otrokovice": "Otrokovice", "Somewhere else": "Jinam", "Pick an area to see the delivery time.": "Vyberte oblast a uvidíte čas doručení.", "Locations, Section 2.3.": "Lokality, kapitola 2.3.", "Delivery starts in dense areas close to the centre. Otrokovice is a later test as a delivery-only outpost, where Mr Grill already operates (Section 4). Delivery times are our planning targets.": "Rozvoz začíná v hustě obydlených oblastech poblíž centra. Otrokovice jsou pozdější test jako výdejna jen pro rozvoz, kde už působí Mr Grill (kapitola 4). Časy doručení jsou naše plánovací cíle.", "Not yet. Otrokovice is next on our list; until then, pick up at Školní 11.": "Zatím ne. Otrokovice jsou na řadě jako další; do té doby si objednávku vyzvedněte na Školní 11.", "We do not deliver there yet. Order ahead and pick up in the centre.": "Tam zatím nevozíme. Objednejte předem a vyzvedněte v centru.", "Eat more, pay less": "Jezte víc, platte míň", "ESNcard or ISIC?": "ESNcard nebo ISIC?", "On food, at the counter and online. Show your card when you pick up or when the courier arrives.": "Na jídlo, u pultu i online. Ukažte kartu při vyzvednutí nebo když dorazí kurýr.", "Students, Sections 3 → 5.2.": "Studenti, kapitoly 3 → 5.2.", "UTB has 9,000+ students, about 10% international. The discount is only for card holders, so the menu stays premium for everyone else. Target: +0.4 million Kč a year.": "UTB má přes 9 000 studentů, zhruba 10 % zahraničních. Sleva je jen pro držitele karty, takže menu zůstává prémiové pro všechny ostatní. Cíl: +0,4 milionu Kč ročně.", "Your stamp card": "Vaše razítková karta", "Every burger you order here earns a stamp. The eighth one is on us.": "Za každý burger objednaný tady dostanete razítko. Osmý je na nás.", "Create an account to save your card": "Vytvořte si účet a uložte si kartu", "Show my loyalty QR": "Zobrazit můj věrnostní QR", "Loyalty, Section 4.": "Věrnost, kapitola 4.", "Bistrov wins repeat visits with its own app and rewards. The digital stamp card answers that; \"8th burger free\" is our proposal.": "Bistrov získává opakované návštěvy vlastní aplikací a odměnami. Digitální razítková karta na to odpovídá; „8. burger zdarma“ je náš návrh.", "Account, Sections 4 and 5.1:": "Účet, kapitoly 4 a 5.1:", "with an account Bůrger knows who comes back and owns that customer data, which platforms keep today.": "s účtem Bůrger ví, kdo se vrací, a vlastní zákaznická data, která dnes drží platformy.", "\"Probably the best burger I tried in Zlín, the meat is sooo juicy!\"": "„Asi nejlepší burger, jaký jsem ve Zlíně zkusil, maso je tááák šťavnaté!“", "Kevin G., Google review (via Wanderlog)": "Kevin G., recenze na Googlu (přes Wanderlog)", "Find us": "Najdete nás", "760 01 Zlín, city centre": "760 01 Zlín, centrum města", "Bůrger on Facebook": "Bůrger na Facebooku", "Opening and delivery hours": "Otevírací doba a doba rozvozu", "Monday to Thursday": "Pondělí až čtvrtek", "Friday and Saturday": "Pátek a sobota", "Sunday": "Neděle", "Source.": "Zdroj.", "Hours as listed on Bůrger's Padím page (Dec 2026). Minimum order there is 200 Kč.": "Hodiny podle stránky Bůrgeru na Padím (prosinec 2026). Minimální objednávka tam je 200 Kč.", "Winter at Bůrger": "Zima v Bůrgeru", "Cold outside? Order ahead and pick up in five minutes, or let the courier bring it to you.": "Venku zima? Objednejte předem a vyzvedněte za pět minut, nebo nechte donést kurýrem.", "Seasonality, Sections 2.2 → 3.1.": "Sezónnost, kapitoly 2.2 → 3.1.", "Dine-in depends on weather. Winter offers and pre-order target +0.4 million Kč a year.": "Posezení závisí na počasí. Zimní nabídky a předobjednávky mají cíl +0,4 milionu Kč ročně.", "Concept prototype, not the official Bůrger website.": "Koncept prototypu, ne oficiální web Bůrgeru.", "Built by students of Tomas Bata University in Zlín for the Strategic Management course (winter 2026). Orders, payments, stamps and tracking are simulated in your browser; nothing is sent anywhere.": "Vytvořili studenti Univerzity Tomáše Bati ve Zlíně pro předmět Strategický management (zima 2026). Objednávky, platby, razítka i sledování jsou simulované ve vašem prohlížeči; nic se nikam neodesílá.", "Menu, prices, ingredients and hours: Bůrger's ordering page on Padím (Dec 2026). Rating: piatti.menu (June 2026). Review: Google review via Wanderlog. Combos, delivery fee and stamp rule: team proposals. Photos of the dishes are from Bůrger's own menu; illustrations were drawn for the prototype.": "Menu, ceny, složení a hodiny: objednávková stránka Bůrgeru na Padím (prosinec 2026). Hodnocení: piatti.menu (červen 2026). Recenze: Google přes Wanderlog. Sety, cena rozvozu a pravidlo razítek: návrhy týmu. Fotografie jídel jsou z vlastního menu Bůrgeru; ilustrace byly nakresleny pro prototyp.", "Student concept prototype, December 2026.": "Studentský koncept prototypu, prosinec 2026.", "Your order is empty. Add a burger or a combo from the menu.": "Vaše objednávka je prázdná. Přidejte burger nebo set z menu.", "How do you want it?": "Jak to chcete?", "Pick-up": "Vyzvednutí", "Delivery area": "Oblast doručení", "Delivery time": "Čas doručení", "Pick-up time": "Čas vyzvednutí", "As soon as possible": "Co nejdříve", "Gluten-free buns (+28 Kč per burger)": "Bezlepkové housky (+28 Kč za burger)", "I have an ESNcard or ISIC (−10% on food, show it on handover)": "Mám ESNcard nebo ISIC (−10 % na jídlo, ukažte při předání)", "Name for the order": "Jméno k objednávce", "Your insulated bag": "Vaše termotaška", "Simulation for the presentation.": "Simulace pro prezentaci.", "Start a new order": "Začít novou objednávku", "Food": "Jídlo", "Total": "Celkem", "Place demo order": "Odeslat demo objednávku", "Gluten-free buns": "Bezlepkové housky", "Stamp card: free burger": "Razítková karta: burger zdarma", "ESNcard / ISIC −10%": "ESNcard / ISIC −10 %", "Free": "Zdarma", "each": "za kus", "Order placed": "Objednávka odeslána", "Order received": "Objednávka přijata", "On the grill": "Na grilu", "Packed and waiting at the counter": "Zabaleno a čeká u pultu", "Picked up": "Vyzvednuto", "Packed in the insulated bag": "Zabaleno v termotašce", "Courier on the way": "Kurýr je na cestě", "Delivered": "Doručeno", "Waiting for the grill.": "Čeká na gril.", "Patty on the grill.": "Steak je na grilu.", "Sealed in the bag at full heat.": "Zapečetěno v tašce za plného tepla.", "Short route; the bag holds the heat.": "Krátká cesta; taška drží teplo.", "Delivered hot.": "Doručeno horké.", "Create your account": "Vytvořte si účet", "Free. Takes ten seconds.": "Zdarma. Zabere to deset vteřin.", "Your stamp card is saved. The eighth burger is free.": "Vaše razítková karta je uložena. Osmý burger je zdarma.", "Your ESNcard or ISIC is remembered, so −10% is ticked for you.": "Vaše ESNcard nebo ISIC si pamatujeme, takže −10 % se zaškrtne samo.", "Your name is filled in at checkout.": "Vaše jméno se při objednávce vyplní samo.", "Your name": "Vaše jméno", "Email": "E-mail", "Password": "Heslo", "I have an ESNcard or ISIC": "Mám ESNcard nebo ISIC", "Create account": "Vytvořit účet", "Demo only.": "Pouze demo.", "Nothing is sent anywhere. We keep your name, email and the ESN tick in this browser only. The password is not saved.": "Nic se nikam neodesílá. Vaše jméno, e-mail a zaškrtnutí ESN držíme jen v tomto prohlížeči. Heslo se neukládá.", "Welcome!": "Vítejte!", "Your loyalty QR": "Váš věrnostní QR", "Show it at the till in the restaurant. The cashier scans it and your order goes onto your stamp card.": "Ukažte ho u pokladny v restauraci. Pokladní ho naskenuje a vaše objednávka se zapíše na razítkovou kartu.", "Stamp card:": "Razítková karta:", "of 7": "ze 7", "ESN / ISIC discount: remembered": "Sleva ESN / ISIC: zapamatována", "Demo: pretend you are at the till": "Demo: představte si, že jste u pokladny", "In the restaurant the cashier scans your QR and enters how many burgers you bought.": "V restauraci pokladní naskenuje váš QR a zadá, kolik burgerů jste koupili.", "Scan my QR": "Naskenovat můj QR", "Start ordering": "Začít objednávat", "Log out (demo)": "Odhlásit (demo)", "FREE": "ZDARMA", "Main": "Hlavní", "A Bůrger burger": "Burger z Bůrgeru", "Illustration of a burger": "Ilustrace burgeru", "Burger, fries and a drink": "Burger, hranolky a nápoj", "Filter burgers": "Filtr burgerů", "Stamp card": "Razítková karta", "Photos from Bůrger": "Fotografie z Bůrgeru", "Close your order": "Zavřít objednávku", "Close": "Zavřít", "e.g. Anna": "např. Anna", "anna@example.com": "anna@priklad.cz", "At least 6 characters": "Alespoň 6 znaků", "Language": "Jazyk", "Add a name so we know whose order it is.": "Zadejte jméno, ať víme, čí je objednávka.", "Add your name.": "Zadejte své jméno.", "Add a valid email.": "Zadejte platný e-mail.", "Password needs at least 6 characters.": "Heslo musí mít alespoň 6 znaků.", "Account created (demo)": "Účet vytvořen (demo)", "Logged out": "Odhlášeno", "Next burger is free!": "Další burger je zdarma!", "Your next burger is free.": "Váš další burger je zdarma.", "as soon as possible": "co nejdříve", "Nothing was sent to the restaurant.": "Do restaurace se nic neodeslalo.", "−10%": "−10 %"};
+  var L='en'; try{L=localStorage.getItem('burger-lang')==='cs'?'cs':'en'}catch(e){}
+  function tr(s){return L==='cs'&&DICT[s]!==undefined?DICT[s]:s}
+  function wk(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,list=[];
+    while(n=w.nextNode()){if(!n.parentElement||n.parentElement.closest('script,style'))continue;list.push(n)}
+    list.forEach(function(n){
+      if(n.__k===undefined){var k=n.nodeValue.replace(/\s+/g,' ').trim(); n.__k=(k&&DICT[k]!==undefined)?k:null; if(n.__k){n.__lead=n.nodeValue.match(/^\s*/)[0];n.__trail=n.nodeValue.match(/\s*$/)[0]}}
+      if(n.__k)n.nodeValue=n.__lead+(L==='cs'?DICT[n.__k]:n.__k)+n.__trail;
+    });
+    var els=root.nodeType===1?[root].concat([].slice.call(root.querySelectorAll('[placeholder],[aria-label],[alt],[title]'))):[];
+    els.forEach(function(e){['placeholder','aria-label','alt','title'].forEach(function(a){
+      var v=e.getAttribute(a); if(v===null)return; e.__a=e.__a||{};
+      if(e.__a[a]===undefined)e.__a[a]=(DICT[v]!==undefined)?v:null;
+      if(e.__a[a])e.setAttribute(a,L==='cs'?DICT[e.__a[a]]:e.__a[a]);
+    })});
+  }
+  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)wk(n);else if(n.nodeType===3&&n.parentNode)wk(n.parentNode)})})}).observe(document.body,{childList:true,subtree:true});
+  function addLbl(n){return L==='cs'?'Přidat '+n+' do objednávky':'Add '+n+' to your order'}
+
   function itemHTML(x){
     var icon = x.isBurger?'<svg viewBox="0 0 400 330"><use href="#burger"/></svg>':
       (x.icon==='fries'?'<svg viewBox="0 0 120 130"><use href="#fries"/></svg>':x.icon==='soup'?'<svg viewBox="0 0 120 90"><use href="#soup"/></svg>':'<svg viewBox="0 0 60 60"><use href="#glass"/></svg>');
     return '<article class="item" data-pop="'+(x.pop?1:0)+'"><div class="ph" data-src="'+x.img+'" data-alt="'+esc(x.name)+'">'+
       (x.pop?'<span class="pop">Most ordered</span>':'')+'<div class="fb">'+icon+'</div></div>'+
       '<div class="body"><h3>'+esc(x.name)+'</h3><p>'+esc(x.desc)+'</p><div class="row"><span class="price">'+kc(x.price)+'</span>'+
-      '<button class="add" data-id="'+x.id+'" aria-label="Add '+esc(x.name)+' to your order">Add</button></div></div></article>';
+      '<button class="add" data-id="'+x.id+'" aria-label="'+esc(addLbl(x.name))+'">Add</button></div></div></article>';
   }
   $('menuGrid').innerHTML=BURGERS.map(itemHTML).join('');
   $('vegGrid').innerHTML=VEG.map(itemHTML).join('');
   $('sideGrid').innerHTML=SIDES.map(itemHTML).join('');
-  $('comboList').innerHTML=COMBOS.map(function(c){return '<div class="combo"><div><h3>'+esc(c.name)+'</h3><p>'+esc(c.desc)+'</p><span class="when">'+esc(c.when)+'</span></div><span class="price">'+kc(c.price)+'</span><button class="add" data-id="'+c.id+'" aria-label="Add '+esc(c.name)+' to your order">Add</button></div>'}).join('');
+  $('comboList').innerHTML=COMBOS.map(function(c){return '<div class="combo"><div><h3>'+esc(c.name)+'</h3><p>'+esc(c.desc)+'</p><span class="when">'+esc(c.when)+'</span></div><span class="price">'+kc(c.price)+'</span><button class="add" data-id="'+c.id+'" aria-label="'+esc(addLbl(c.name))+'">Add</button></div>'}).join('');
 
   // Real photos: put files in a "fotos" folder next to this page. Missing files keep the illustration.
   document.querySelectorAll('.ph[data-src]').forEach(function(ph){
@@ -784,8 +809,8 @@ var BZQR=(function(){
   document.addEventListener('click',function(e){
     var b=e.target.closest('.add'); if(!b)return;
     var id=b.getAttribute('data-id'); cart[id]=(cart[id]||0)+1;
-    b.textContent='Added'; b.classList.add('added'); setTimeout(function(){b.textContent='Add';b.classList.remove('added')},900);
-    toast(ALL[id].name+' added'); render();
+    b.textContent=tr('Added'); b.classList.add('added'); setTimeout(function(){b.textContent=tr('Add');b.classList.remove('added')},900);
+    toast(L==='cs'?tr(ALL[id].name)+' přidáno':ALL[id].name+' added'); render();
   });
   var chips=document.querySelectorAll('.chip');
   chips.forEach(function(c){c.addEventListener('click',function(){
@@ -795,25 +820,28 @@ var BZQR=(function(){
   })});
   $('zoneSel').addEventListener('change',function(){
     var z=ZONES[this.value],o=$('zoneOut'); o.className='zone-out';
-    if(!z){o.textContent='Pick an area to see the delivery time.';return}
-    if(z.ok){o.classList.add('yes');o.textContent='Yes! About '+z.t.replace('about ','')+' once your burger leaves the grill.';$('areaSel').value=this.value}
-    else{o.classList.add('no');o.textContent=z.m}
+    if(!z){o.textContent=tr('Pick an area to see the delivery time.');return}
+    if(z.ok){o.classList.add('yes');var mn=z.t.replace('about ','').replace(' minutes','');o.textContent=L==='cs'?'Ano! Zhruba '+mn+' minut od chvíle, kdy burger opustí gril.':'Yes! About '+z.t.replace('about ','')+' once your burger leaves the grill.';$('areaSel').value=this.value}
+    else{o.classList.add('no');o.textContent=tr(z.m)}
   });
   $('notesToggle').addEventListener('click',function(){
     var on=document.body.classList.toggle('show-notes'); this.setAttribute('aria-pressed',on?'true':'false');
-    this.textContent=on?'Hide strategy notes':'Show strategy notes';
+    this.textContent=tr(on?'Hide strategy notes':'Show strategy notes');
   });
+  function stampMsg(){var u=(typeof user!=='undefined')?user:null;
+    if(L==='cs')return (u?'Karta uživatele '+u.name+': ':'Máte ')+stamps+' ze '+NEED+' razítek.'+(stamps>=NEED?' Váš další burger je zdarma.':'');
+    return (u?u.name+"'s card: ":'You have ')+stamps+' of '+NEED+' stamps.'+(stamps>=NEED?' Your next burger is free.':'');}
   function renderStamps(){
     var s=''; for(var i=0;i<=NEED;i++){var last=i===NEED;
-      s+='<div class="stamp'+(i<stamps?' on':'')+(last?' last':'')+'" aria-hidden="true">'+(last?'FREE':(i<stamps?'✓':i+1))+'</div>'}
+      s+='<div class="stamp'+(i<stamps?' on':'')+(last?' last':'')+'" aria-hidden="true">'+(last?tr('FREE'):(i<stamps?'✓':i+1))+'</div>'}
     $('stampRow').innerHTML=s;
-    $('stampText').textContent=(typeof user!=='undefined'&&user?user.name+"'s card: ":'You have ')+(user?stamps+' of '+NEED+' stamps.':stamps+' of '+NEED+' stamps.')+(stamps>=NEED?' Your next burger is free.':'');
+    $('stampText').textContent=stampMsg();
   }
   function mode(){return document.querySelector('input[name=mode]:checked').value}
   function fillTimes(){
-    var p=mode()==='pickup'; $('timeLabel').textContent=p?'Pick-up time':'Delivery time';
+    var p=mode()==='pickup'; $('timeLabel').textContent=tr(p?'Pick-up time':'Delivery time');
     var st=new Date(Date.now()+(p?15:30)*60000); st.setMinutes(Math.ceil(st.getMinutes()/15)*15,0,0);
-    var o=['<option value="asap">As soon as possible</option>'];
+    var o=['<option value="asap">'+tr('As soon as possible')+'</option>'];
     for(var i=0;i<8;i++){var t=new Date(st.getTime()+i*900000);o.push('<option>'+('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2)+'</option>')}
     $('timeSel').innerHTML=o.join('');
   }
@@ -828,19 +856,19 @@ var BZQR=(function(){
     return{food:food,gf:gf,free:free,esn:esn,del:del,total:base-esn+del,burgers:burgers,count:count};
   }
   function render(){
-    var t=totals(); $('cartCount').textContent=t.count;
-    var mb=$('mbar'); if(t.count){mb.hidden=false;$('mbarLabel').textContent='Your order ('+t.count+')';$('mbarTotal').textContent=kc(t.total)}else mb.hidden=true;
+    var T=totals(),t=T; $('cartCount').textContent=t.count;
+    var mb=$('mbar'); if(t.count){mb.hidden=false;$('mbarLabel').textContent=tr('Your order')+' ('+t.count+')';$('mbarTotal').textContent=kc(t.total)}else mb.hidden=true;
     var ids=Object.keys(cart);
     if(!ids.length){$('lines').innerHTML='<p class="empty">Your order is empty. Add a burger or a combo from the menu.</p>';$('checkout').style.display='none'}
     else{$('checkout').style.display='';$('lines').innerHTML=ids.map(function(id){var x=ALL[id];
-      return '<div class="line"><div><div class="name">'+esc(x.name)+'</div><div class="meta">'+kc(x.price)+' each</div></div><div class="qty"><button data-dec="'+id+'" aria-label="One less '+esc(x.name)+'">−</button><span>'+cart[id]+'</span><button data-inc="'+id+'" aria-label="One more '+esc(x.name)+'">+</button></div></div>'}).join('')}
+      return '<div class="line"><div><div class="name">'+esc(x.name)+'</div><div class="meta">'+kc(x.price)+' '+tr('each')+'</div></div><div class="qty"><button data-dec="'+id+'" aria-label="'+esc(L==='cs'?'O jeden méně: '+x.name:'One less '+x.name)+'">−</button><span>'+cart[id]+'</span><button data-inc="'+id+'" aria-label="'+esc(L==='cs'?'Ještě jeden: '+x.name:'One more '+x.name)+'">+</button></div></div>'}).join('')}
     var rows=[['Food',kc(t.food)]];
     if(t.gf)rows.push(['Gluten-free buns','+'+kc(t.gf)]);
     if(t.free)rows.push(['Stamp card: free burger','−'+kc(t.free),'save']);
     if(t.esn)rows.push(['ESNcard / ISIC −10%','−'+kc(t.esn),'save']);
     if(mode()==='delivery')rows.push(['Delivery',t.food===0?'–':(t.del?kc(t.del):'Free')]);
     $('sum').innerHTML=rows.map(function(r){return '<span class="'+(r[2]||'')+'">'+r[0]+'</span><span class="'+(r[2]||'')+'">'+r[1]+'</span>'}).join('')+'<span class="total">Total</span><span class="total">'+kc(t.total)+'</span>';
-    $('freeHint').textContent=(mode()==='delivery'&&t.food>0&&t.food<FREE)?'Add '+kc(FREE-t.food)+' more for free delivery.':'';
+    $('freeHint').textContent=(mode()==='delivery'&&t.food>0&&t.food<FREE)?(L==='cs'?'Přidejte ještě '+kc(FREE-t.food)+' pro dopravu zdarma.':'Add '+kc(FREE-t.food)+' more for free delivery.'):'';
     $('placeBtn').disabled=!t.count;
   }
   $('lines').addEventListener('click',function(e){
@@ -855,14 +883,14 @@ var BZQR=(function(){
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('drawer').classList.contains('open'))closeD()});
   var timers=[];
   $('placeBtn').addEventListener('click',function(){
-    if(!$('nameIn').value.trim()){$('err').textContent='Add a name so we know whose order it is.';$('nameIn').focus();return}
+    if(!$('nameIn').value.trim()){$('err').textContent=tr('Add a name so we know whose order it is.');$('nameIn').focus();return}
     var t=totals(),p=mode()==='pickup',earned=t.burgers-(t.free?1:0);
     if(t.free)stamps=0; stamps=Math.min(NEED,stamps+Math.max(0,earned));
     try{localStorage.setItem('burger-proto-stamps',String(stamps))}catch(e){} renderStamps();
     $('orderView').style.display='none';$('drawerFoot').style.display='none';$('track').classList.add('on');$('drawerTitle').textContent='Order placed';
-    var when=$('timeSel').value==='asap'?'as soon as possible':'for '+$('timeSel').value;
-    $('trackHead').innerHTML='Thanks, '+esc($('nameIn').value.trim())+'! Demo order of '+kc(t.total)+', '+(p?'pick-up':'delivery to '+esc($('areaSel').selectedOptions[0].text))+' '+when+'. Nothing was sent to the restaurant.';
-    $('stampEarned').textContent=earned>0?'You earned '+earned+' stamp'+(earned>1?'s':'')+'. Card: '+stamps+' of '+NEED+'.':'';
+    var when=$('timeSel').value==='asap'?tr('as soon as possible'):(L==='cs'?'na ':'for ')+$('timeSel').value;
+    $('trackHead').innerHTML=L==='cs'?('Děkujeme, '+esc($('nameIn').value.trim())+'! Demo objednávka na '+kc(t.total)+', '+(p?'vyzvednutí':'doručení do oblasti '+esc($('areaSel').selectedOptions[0].text))+' '+when+'. Do restaurace se nic neodeslalo.'):('Thanks, '+esc($('nameIn').value.trim())+'! Demo order of '+kc(t.total)+', '+(p?'pick-up':'delivery to '+esc($('areaSel').selectedOptions[0].text))+' '+when+'. Nothing was sent to the restaurant.');
+    $('stampEarned').textContent=earned>0?(L==='cs'?'Získali jste '+earned+' '+(earned===1?'razítko':earned<5?'razítka':'razítek')+'. Karta: '+stamps+' ze '+NEED+'.':'You earned '+earned+' stamp'+(earned>1?'s':'')+'. Card: '+stamps+' of '+NEED+'.'):'';
     var steps=p?['Order received','On the grill','Packed and waiting at the counter','Picked up']:['Order received','On the grill','Packed in the insulated bag','Courier on the way','Delivered'];
     $('bagBox').style.display=p?'none':'';
     $('trackSteps').innerHTML=steps.map(function(s){return '<li>'+s+'</li>'}).join('');
@@ -871,23 +899,23 @@ var BZQR=(function(){
     timers.forEach(clearTimeout);timers=[];
     steps.forEach(function(_,i){timers.push(setTimeout(function(){
       lis.forEach(function(li,j){li.className=j<i?'done':(j===i?'now':'')}); if(i===steps.length-1)lis[i].className='done';
-      if(!p){$('bagMeter').style.width=heat[i]+'%';$('bagText').textContent=msg[i]+' (Simulation for the presentation.)'}
+      if(!p){$('bagMeter').style.width=heat[i]+'%';$('bagText').textContent=tr(msg[i])+' ('+tr('Simulation for the presentation.')+')'}
     },i*2200))});
     cart={};render();
   });
   $('newOrder').addEventListener('click',function(){timers.forEach(clearTimeout);$('track').classList.remove('on');$('orderView').style.display='';$('drawerFoot').style.display='';$('drawerTitle').textContent='Your order';$('nameIn').value='';render();closeD()});
-  var tt; function toast(m){var el=$('toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){el.classList.remove('show')},1500)}
+  var tt; function toast(m){var el=$('toast');el.textContent=tr(m);el.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){el.classList.remove('show')},1500)}
 
   // account demo (browser only)
   var user=null; try{user=JSON.parse(localStorage.getItem('burger-proto-user')||'null')}catch(e){}
   function acctUI(){
-    $('acctBtn').textContent=user?('Hi, '+user.name):'Sign up';
-    $('acctCta').textContent=user?'Show my loyalty QR':'Create an account to save your card';
+    $('acctBtn').textContent=user?((L==='cs'?'Ahoj, ':'Hi, ')+user.name):tr('Sign up');
+    $('acctCta').textContent=tr(user?'Show my loyalty QR':'Create an account to save your card');
     if(user){$('nameIn').value=$('nameIn').value||user.name; if(user.esn)$('esn').checked=true;}
-    var st=$('stampText'); if(st&&user)st.textContent=user.name+"'s card: "+stamps+' of '+NEED+' stamps.'+(stamps>=NEED?' Your next burger is free.':'');
+    var st=$('stampText'); if(st&&user)st.textContent=stampMsg();
   }
   function openA(){$('acctForm').style.display=user?'none':'';$('acctDone').style.display=user?'':'none';
-    if(user){$('acDoneTitle').textContent='Hi, '+user.name+'!';$('acDoneText').textContent='You are signed in (demo) as '+user.email+'.';$('acStamps').textContent=stamps;if(!user.id){user.id='BZ-'+Math.random().toString(36).slice(2,8).toUpperCase();try{localStorage.setItem('burger-proto-user',JSON.stringify(user))}catch(e){}} $('acQr').innerHTML=BZQR.svg('BURGER-ZLIN:MEMBER:'+user.id,132);$('acCode').textContent=user.id;$('tillMsg').textContent='';$('acEsnLine').style.display=user.esn?'':'none'}
+    if(user){$('acDoneTitle').textContent=(L==='cs'?'Ahoj, ':'Hi, ')+user.name+'!';$('acDoneText').textContent=L==='cs'?'Jste přihlášeni (demo) jako '+user.email+'.':'You are signed in (demo) as '+user.email+'.';$('acStamps').textContent=stamps;if(!user.id){user.id='BZ-'+Math.random().toString(36).slice(2,8).toUpperCase();try{localStorage.setItem('burger-proto-user',JSON.stringify(user))}catch(e){}} $('acQr').innerHTML=BZQR.svg('BURGER-ZLIN:MEMBER:'+user.id,132);$('acCode').textContent=user.id;$('tillMsg').textContent='';$('acEsnLine').style.display=user.esn?'':'none'}
     $('acctModal').classList.add('open'); setTimeout(function(){(user?$('acOk'):$('acName')).focus()},30)}
   function closeA(){$('acctModal').classList.remove('open')}
   $('acctBtn').addEventListener('click',openA);$('acctCta').addEventListener('click',openA);
@@ -895,9 +923,9 @@ var BZQR=(function(){
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeA()});
   $('acGo').addEventListener('click',function(){
     var n=$('acName').value.trim(),m=$('acMail').value.trim(),p=$('acPass').value;
-    if(!n){$('acErr').textContent='Add your name.';return}
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){$('acErr').textContent='Add a valid email.';return}
-    if(p.length<6){$('acErr').textContent='Password needs at least 6 characters.';return}
+    if(!n){$('acErr').textContent=tr('Add your name.');return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){$('acErr').textContent=tr('Add a valid email.');return}
+    if(p.length<6){$('acErr').textContent=tr('Password needs at least 6 characters.');return}
     $('acErr').textContent=''; user={name:n,email:m,esn:$('acEsn').checked,id:'BZ-'+Math.random().toString(36).slice(2,8).toUpperCase()};
     try{localStorage.setItem('burger-proto-user',JSON.stringify(user))}catch(e){}
     $('acPass').value=''; acctUI(); openA(); toast('Account created (demo)');
@@ -905,9 +933,24 @@ var BZQR=(function(){
   $('tillGo').addEventListener('click',function(){var n=parseInt($('tillN').value,10)||1,before=stamps;
     stamps=Math.min(NEED,stamps+n);try{localStorage.setItem('burger-proto-stamps',String(stamps))}catch(e){}
     renderStamps();acctUI();$('acStamps').textContent=stamps;
-    $('tillMsg').textContent='Till scanned '+user.id+': +'+(stamps-before)+' stamp'+(stamps-before===1?'':'s')+'. Card: '+stamps+' of '+NEED+'.'+(stamps>=NEED?' Next burger is free!':'');});
+    var d=stamps-before;$('tillMsg').textContent=L==='cs'?('Pokladna naskenovala '+user.id+': +'+d+' '+(d===1?'razítko':d>=2&&d<5?'razítka':'razítek')+'. Karta: '+stamps+' ze '+NEED+'.'+(stamps>=NEED?' Další burger je zdarma!':'')):('Till scanned '+user.id+': +'+d+' stamp'+(d===1?'':'s')+'. Card: '+stamps+' of '+NEED+'.'+(stamps>=NEED?' Next burger is free!':''));});
   $('acOut').addEventListener('click',function(){user=null;try{localStorage.removeItem('burger-proto-user')}catch(e){} $('acName').value='';$('acMail').value='';$('acEsn').checked=false;renderStamps();acctUI();closeA();toast('Logged out')});
-  fillTimes();renderStamps();render();acctUI();
+  function setLang(l){
+    L=l; try{localStorage.setItem('burger-lang',l)}catch(e){}
+    document.documentElement.lang=l==='cs'?'cs':'en';
+    document.title=l==='cs'?'Bůrger Zlín · objednávejte přímo (koncept prototypu)':'Bůrger Zlín · order direct (concept prototype)';
+    $('langBtn').textContent=l==='cs'?'EN':'CZ';
+    $('langBtn').setAttribute('aria-label',l==='cs'?'Switch to English':'Přepnout do češtiny');
+    wk(document.body);
+    var tv=$('timeSel').value; fillTimes(); try{$('timeSel').value=tv}catch(e){}
+    renderStamps();render();acctUI();
+    document.querySelectorAll('.add').forEach(function(b){var x=ALL[b.getAttribute('data-id')];if(x)b.setAttribute('aria-label',addLbl(x.name))});
+    var nt=$('notesToggle');nt.textContent=tr(document.body.classList.contains('show-notes')?'Hide strategy notes':'Show strategy notes');
+    var zs=$('zoneSel'); if(zs.value)zs.dispatchEvent(new Event('change'));else $('zoneOut').textContent=tr('Pick an area to see the delivery time.');
+    if($('acctModal').classList.contains('open')&&user)openA();
+  }
+  $('langBtn').addEventListener('click',function(){setLang(L==='cs'?'en':'cs')});
+  fillTimes();renderStamps();render();acctUI();setLang(L);
 })();
 </script>
 </body>
